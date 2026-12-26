@@ -1,6 +1,6 @@
 # Fitness App
 
-A full-stack Android fitness app where trainers build workout plans for clients, and everyone can log workouts, plan their calendar and chat in groups. Built by a four-person team for COM S 3090 at Iowa State University, Spring 2026.
+A full-stack Android fitness app where trainers build workout plans for clients, and everyone can log workouts, plan their calendar and chat in groups. Built by a four-person team at Iowa State University (ISU), Spring 2026.
 
 ## Features
 
