@@ -16,8 +16,13 @@ import org.json.JSONObject;
 
 import java.lang.reflect.Method;
 
+import java.util.UUID;
+
 @RunWith(AndroidJUnit4.class)
 public class GthennsLoginPartialCredentialsSystemTest {
+
+    // Made up fresh on each run, so no password is stored here
+    private static final String TEST_PASSWORD = UUID.randomUUID().toString();
 
     private static Object invokePrivate(Object target, String methodName, Class<?>[] parameterTypes, Object[] args) {
         try {
@@ -48,12 +53,12 @@ public class GthennsLoginPartialCredentialsSystemTest {
                 Button loginButton = activity.findViewById(R.id.login_login_btn);
 
                 username.setText("   ");
-                password.setText("pw123");
+                password.setText(TEST_PASSWORD);
                 loginButton.performClick();
 
                 assertTrue("Login button should stay enabled when trimmed username is empty", loginButton.isEnabled());
                 assertEquals("   ", username.getText().toString());
-                assertEquals("pw123", password.getText().toString());
+                assertEquals(TEST_PASSWORD, password.getText().toString());
             });
         }
     }
@@ -86,12 +91,12 @@ public class GthennsLoginPartialCredentialsSystemTest {
                 Button loginButton = activity.findViewById(R.id.login_login_btn);
 
                 username.setText("");
-                password.setText("hunter2");
+                password.setText(TEST_PASSWORD);
                 loginButton.performClick();
 
                 assertTrue("Login button should stay enabled when username is missing", loginButton.isEnabled());
                 assertEquals("", username.getText().toString());
-                assertEquals("hunter2", password.getText().toString());
+                assertEquals(TEST_PASSWORD, password.getText().toString());
             });
         }
     }

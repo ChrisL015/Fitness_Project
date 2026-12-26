@@ -36,6 +36,7 @@ import org.junit.runner.RunWith;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.UUID;
 
 /**
  * Stable UI/system coverage tests.
@@ -44,7 +45,7 @@ import java.util.Locale;
 public class DavidSystemTest {
 
     private static final String TEST_USERNAME = "test12345";
-    private static final String TEST_PASSWORD = "password12345";
+    private static final String TEST_PASSWORD = UUID.randomUUID().toString();
     private static final int TEST_USER_ID = 37;
 
 
@@ -154,10 +155,10 @@ public class DavidSystemTest {
                 .perform(replaceText("coverageUser"), closeSoftKeyboard());
 
         onView(withId(R.id.signup_password_edt))
-                .perform(replaceText("password123"), closeSoftKeyboard());
+                .perform(replaceText(TEST_PASSWORD), closeSoftKeyboard());
 
         onView(withId(R.id.signup_confirm_edt))
-                .perform(replaceText("password123"), closeSoftKeyboard());
+                .perform(replaceText(TEST_PASSWORD), closeSoftKeyboard());
 
         onView(withId(R.id.signup_dob_edt))
                 .perform(replaceText("01/01/2000"), closeSoftKeyboard());
@@ -1392,10 +1393,10 @@ public class DavidSystemTest {
                 .perform(replaceText("coverageUser"), closeSoftKeyboard());
 
         onView(withId(R.id.signup_password_edt))
-                .perform(replaceText("password123"), closeSoftKeyboard());
+                .perform(replaceText(TEST_PASSWORD), closeSoftKeyboard());
 
         onView(withId(R.id.signup_confirm_edt))
-                .perform(replaceText("password123"), closeSoftKeyboard());
+                .perform(replaceText(TEST_PASSWORD), closeSoftKeyboard());
 
         onView(withId(R.id.signup_dob_edt))
                 .perform(replaceText("01/01/2000"), closeSoftKeyboard());
